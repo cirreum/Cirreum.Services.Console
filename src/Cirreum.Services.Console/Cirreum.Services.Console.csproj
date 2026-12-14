@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<RootNamespace>Cirreum</RootNamespace>
+		<Description>Service library for Cirreum console applications: headless programs such as job hosts, daemons and tools. Host invocation, host user state, clock and local file system, with no ASP.NET Core dependency.</Description>
+		<PackageTags>cirreum;infrastructure;services;console;headless;daemon;invocation</PackageTags>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!--
+			Service library composing over the spine.
+		-->
+		<PackageReference Include="Cirreum.Domain" Version="5.2.0" />
+
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.16" />
+		<PackageReference Include="Polly" Version="8.9.1" />
+		<PackageReference Include="Polly.Contrib.WaitAndRetry" Version="1.1.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="Microsoft.Extensions.Logging" />
+
+		<Using Include="Cirreum" />
+		<Using Include="Cirreum.Exceptions" />
+		<Using Include="Cirreum.FileSystem" />
+	</ItemGroup>
+
+	<ItemGroup Label="InternalsVisibleTo" Condition="'$(IsLocalBuild)' == 'true'">
+		<InternalsVisibleTo Include="Cirreum.Services.Console.Tests" />
+	</ItemGroup>
+
+</Project>
