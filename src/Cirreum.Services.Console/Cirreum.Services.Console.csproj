@@ -10,7 +10,7 @@
 		<!--
 			Service library composing over the spine.
 		-->
-		<PackageReference Include="Cirreum.Domain" Version="5.2.0" />
+		<PackageReference Include="Cirreum.Domain" Version="5.2.1" />
 
 		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
 		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.16" />
